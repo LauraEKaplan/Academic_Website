@@ -27,8 +27,8 @@ GitHub (main branch) --> GitHub Pages --> lauraekaplan.com
 ```
 
 - Hosted for free on GitHub Pages from the root of `main`.
-- DNS lives at GoDaddy: four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153)
-  and a CNAME for `www` pointing to `laurakaplan.github.io`.
+- DNS lives at GoDaddy: four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153).
+  The `www` CNAME stays pointed at `lauraekaplan.com`. Do not add domain forwarding to lauraekaplan.com.
 - laurakaplan.net and worksbylaura.com forward to lauraekaplan.com with a temporary (302) redirect.
 
 ## Updating the site
