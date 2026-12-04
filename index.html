@@ -188,17 +188,17 @@
 <section class="band" aria-label="Introduction">
   <div class="wrap cols">
     <div>
-      <p class="intro-lead">I build datasets and models for computer vision and multimodal learning, often for events that are rare, fast, and hard to label.</p>
-      <p class="intro-lead">Much of my work so far has been on roadway collisions. The question I am turning to now:</p>
+      <p class="intro-lead">I build models that combine many sensors, for settings where any one of them can fail: medical wearables, interactive clinical tools, and drones.</p>
+      <p class="intro-lead">My earlier work was on video datasets and detection. The question I am turning to now:</p>
       <p class="intro-lead red">When separate learners, each with a different sensor, observe the same scene, do they arrive at the same model of the world?</p>
     </div>
 
     <div>
       <h2>Areas of work</h2>
-      <p class="lead-in"><span class="sc">Collision detection.</span> Spatio-temporal datasets and video models for fixed roadway cameras.</p>
       <p class="lead-in"><span class="sc">Multi-sensor agents.</span> One small learner per sensor on the same device, exchanging learned messages, so a sensor can be added, lost, or swapped without retraining the rest.</p>
-      <p class="lead-in"><span class="sc">Annotation systems.</span> Tools that turn expert judgment into training data, from dental radiographs to traffic clips.</p>
       <p class="lead-in"><span class="sc">Shared latent spaces.</span> Whether representations learned from different sensors align, and the low-dimensional subspace they may share.</p>
+      <p class="lead-in"><span class="sc">Medical sensing.</span> Real-time wearables that keep reading heart rate through motion and cold, and interactive clinical tools that fuse video with eye-tracking.</p>
+      <p class="lead-in"><span class="sc">Defense and security.</span> Drone reconnaissance that keeps tracking a target when smoke or darkness blinds the camera, or the target blends into the thermal background.</p>
     </div>
 
     <div>
@@ -219,107 +219,112 @@
     <p class="kicker">Research</p>
 
     <figure class="fig">
-      <p class="fig-title">Each dataset narrowed the question, from <em>whether</em> a collision happened to <em>where</em> and <em>when</em>.</p>
+      <p class="fig-title">Each sensor gets its own learner. Do they come to see the same scene?</p>
 
       <!-- wide diagram (desktop) -->
-      <svg class="fig-wide" viewBox="0 0 1000 160" role="img" aria-labelledby="figw-t figw-d">
-        <title id="figw-t">Collision-detection research line</title>
-        <desc id="figw-d">Three stages connected by arrows: the CUNY-CVD dataset of 2024, the TC-CVD dataset of 2026, and foundation-model adaptation, which is in progress and highlighted.</desc>
+      <svg class="fig-wide" viewBox="0 0 1000 262" role="img" aria-labelledby="figw-t figw-d">
+        <title id="figw-t">Multi-sensor agents</title>
+        <desc id="figw-d">A camera feeds agent A and a thermal imager feeds agent B. The agents exchange learned messages, and both feed a highlighted box asking whether they arrive at one model of the scene.</desc>
         <style>
           .bx { fill: #FEFEF5; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
           .bx-red { fill: #FEFEF5; stroke: #9B1C1C; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
           .ar { stroke: #8a8982; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
           .ah { fill: #8a8982; }
-          .lbl { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 17px; letter-spacing: 0.06em; fill: #1f1e1c; font-variant-numeric: lining-nums; }
+          .lbl { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 17px; letter-spacing: 0.06em; fill: #1f1e1c; }
           .lbl-red { fill: #9B1C1C; }
-          .note { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 15px; fill: #5f5e58; font-variant-numeric: lining-nums; }
+          .note { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 15px; fill: #5f5e58; }
         </style>
-        <!-- boxes -->
-        <rect class="bx" x="1" y="10" width="270" height="62"/>
-        <text class="lbl" x="136" y="37" text-anchor="middle">CUNY-CVD · 2024</text>
-        <text class="lbl" x="136" y="58" text-anchor="middle">DID A COLLISION OCCUR?</text>
-
-        <rect class="bx" x="365" y="10" width="270" height="62"/>
-        <text class="lbl" x="500" y="37" text-anchor="middle">TC-CVD · 2026</text>
-        <text class="lbl" x="500" y="58" text-anchor="middle">WHERE, AND AT WHICH FRAME?</text>
-
-        <rect class="bx-red" x="729" y="10" width="270" height="62"/>
-        <text class="lbl lbl-red" x="864" y="37" text-anchor="middle">FOUNDATION MODELS</text>
-        <text class="lbl lbl-red" x="864" y="58" text-anchor="middle">ADAPTED TO THE ROADWAY</text>
-
-        <!-- arrows -->
-        <line class="ar" x1="271" y1="41" x2="357" y2="41"/>
-        <path class="ah" d="M357,37.5 L364,41 L357,44.5 Z"/>
-        <line class="ar" x1="635" y1="41" x2="721" y2="41"/>
-        <path class="ah" d="M721,37.5 L728,41 L721,44.5 Z"/>
-
-        <!-- notes under each box -->
-        <text class="note" x="136" y="104" text-anchor="middle">2,097 clips from 1,013 videos</text>
-        <text class="note" x="136" y="126" text-anchor="middle">clip-level labels</text>
-        <text class="note" x="136" y="148" text-anchor="middle">UniFormerV2: 76.2% accuracy</text>
-
-        <text class="note" x="500" y="104" text-anchor="middle">impact keyframes, bounding boxes,</text>
-        <text class="note" x="500" y="126" text-anchor="middle">scene metadata</text>
-        <text class="note" x="500" y="148" text-anchor="middle">VideoMAE: 93.06 AUC-ROC · YOLOv8m: 0.548 mAP@0.5</text>
-
-        <text class="note" x="864" y="104" text-anchor="middle">quaternion block-circulant adapters</text>
-        <text class="note" x="864" y="126" text-anchor="middle">cross-benchmark evaluation</text>
-        <text class="note" x="864" y="148" text-anchor="middle">in progress</text>
+        <!-- sensors -->
+        <rect class="bx" x="1" y="10" width="200" height="56"/>
+        <text class="lbl" x="101" y="44" text-anchor="middle">CAMERA</text>
+        <rect class="bx" x="1" y="150" width="200" height="56"/>
+        <text class="lbl" x="101" y="184" text-anchor="middle">THERMAL IMAGER</text>
+        <!-- agents -->
+        <rect class="bx" x="320" y="10" width="200" height="56"/>
+        <text class="lbl" x="420" y="44" text-anchor="middle">AGENT A</text>
+        <rect class="bx" x="320" y="150" width="200" height="56"/>
+        <text class="lbl" x="420" y="184" text-anchor="middle">AGENT B</text>
+        <!-- sensor to agent -->
+        <line class="ar" x1="201" y1="38" x2="312" y2="38"/>
+        <path class="ah" d="M312,34.5 L319,38 L312,41.5 Z"/>
+        <line class="ar" x1="201" y1="178" x2="312" y2="178"/>
+        <path class="ah" d="M312,174.5 L319,178 L312,181.5 Z"/>
+        <!-- messages between agents -->
+        <line class="ar" x1="400" y1="66" x2="400" y2="142"/>
+        <path class="ah" d="M396.5,142 L400,149 L403.5,142 Z"/>
+        <line class="ar" x1="440" y1="150" x2="440" y2="74"/>
+        <path class="ah" d="M436.5,74 L440,67 L443.5,74 Z"/>
+        <text class="note" x="456" y="113">learned messages</text>
+        <!-- agents to the question -->
+        <line class="ar" x1="520" y1="38" x2="640" y2="38"/>
+        <line class="ar" x1="520" y1="178" x2="640" y2="178"/>
+        <line class="ar" x1="640" y1="38" x2="640" y2="178"/>
+        <line class="ar" x1="640" y1="108" x2="692" y2="108"/>
+        <path class="ah" d="M692,104.5 L699,108 L692,111.5 Z"/>
+        <rect class="bx-red" x="700" y="80" width="298" height="56"/>
+        <text class="lbl lbl-red" x="849" y="114" text-anchor="middle">ONE MODEL OF THE SCENE?</text>
+        <!-- spaces -->
+        <text class="note" x="101" y="248" text-anchor="middle">sensor space</text>
+        <text class="note" x="420" y="248" text-anchor="middle">representation and message space</text>
+        <text class="note" x="849" y="248" text-anchor="middle">shared space</text>
       </svg>
 
       <!-- tall diagram (phone) -->
-      <svg class="fig-tall" viewBox="0 0 320 408" role="img" aria-labelledby="figt-t">
-        <title id="figt-t">Collision-detection research line: CUNY-CVD (2024), then TC-CVD (2026), then foundation-model adaptation (in progress).</title>
+      <svg class="fig-tall" viewBox="0 0 320 302" role="img" aria-labelledby="figt-t">
+        <title id="figt-t">Multi-sensor agents: a camera feeds agent A, a thermal imager feeds agent B, the agents exchange learned messages, and the question is whether they arrive at one model of the scene.</title>
         <style>
           .bx { fill: #FEFEF5; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
           .bx-red { fill: #FEFEF5; stroke: #9B1C1C; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
           .ar { stroke: #8a8982; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
           .ah { fill: #8a8982; }
-          .lbl { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 14px; letter-spacing: 0.06em; fill: #1f1e1c; font-variant-numeric: lining-nums; }
+          .lbl { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 14px; letter-spacing: 0.06em; fill: #1f1e1c; }
           .lbl-red { fill: #9B1C1C; }
-          .note { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 13.5px; fill: #5f5e58; font-variant-numeric: lining-nums; }
+          .note { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 13.5px; fill: #5f5e58; }
         </style>
-        <rect class="bx" x="1" y="1" width="318" height="54"/>
-        <text class="lbl" x="160" y="23" text-anchor="middle">CUNY-CVD · 2024</text>
-        <text class="lbl" x="160" y="43" text-anchor="middle">DID A COLLISION OCCUR?</text>
-        <text class="note" x="160" y="78" text-anchor="middle">2,097 clips · UniFormerV2: 76.2% accuracy</text>
-        <line class="ar" x1="160" y1="90" x2="160" y2="122"/>
-        <path class="ah" d="M156.5,122 L160,129 L163.5,122 Z"/>
-
-        <rect class="bx" x="1" y="131" width="318" height="54"/>
-        <text class="lbl" x="160" y="153" text-anchor="middle">TC-CVD · 2026</text>
-        <text class="lbl" x="160" y="173" text-anchor="middle">WHERE, AND AT WHICH FRAME?</text>
-        <text class="note" x="160" y="208" text-anchor="middle">impact keyframes, boxes, scene metadata</text>
-        <text class="note" x="160" y="228" text-anchor="middle">VideoMAE: 93.06 AUC-ROC</text>
-        <text class="note" x="160" y="248" text-anchor="middle">YOLOv8m: 0.548 mAP@0.5</text>
-        <line class="ar" x1="160" y1="260" x2="160" y2="292"/>
-        <path class="ah" d="M156.5,292 L160,299 L163.5,292 Z"/>
-
-        <rect class="bx-red" x="1" y="301" width="318" height="54"/>
-        <text class="lbl lbl-red" x="160" y="323" text-anchor="middle">FOUNDATION MODELS</text>
-        <text class="lbl lbl-red" x="160" y="343" text-anchor="middle">ADAPTED TO THE ROADWAY</text>
-        <text class="note" x="160" y="378" text-anchor="middle">quaternion block-circulant adapters</text>
-        <text class="note" x="160" y="398" text-anchor="middle">cross-benchmark evaluation · in progress</text>
+        <rect class="bx" x="1" y="1" width="130" height="50"/>
+        <text class="lbl" x="66" y="31" text-anchor="middle">CAMERA</text>
+        <rect class="bx" x="189" y="1" width="130" height="50"/>
+        <text class="lbl" x="254" y="31" text-anchor="middle">THERMAL</text>
+        <line class="ar" x1="66" y1="51" x2="66" y2="93"/>
+        <path class="ah" d="M62.5,93 L66,100 L69.5,93 Z"/>
+        <line class="ar" x1="254" y1="51" x2="254" y2="93"/>
+        <path class="ah" d="M250.5,93 L254,100 L257.5,93 Z"/>
+        <rect class="bx" x="1" y="101" width="130" height="50"/>
+        <text class="lbl" x="66" y="131" text-anchor="middle">AGENT A</text>
+        <rect class="bx" x="189" y="101" width="130" height="50"/>
+        <text class="lbl" x="254" y="131" text-anchor="middle">AGENT B</text>
+        <line class="ar" x1="131" y1="117" x2="181" y2="117"/>
+        <path class="ah" d="M181,113.5 L188,117 L181,120.5 Z"/>
+        <line class="ar" x1="189" y1="135" x2="139" y2="135"/>
+        <path class="ah" d="M139,131.5 L132,135 L139,138.5 Z"/>
+        <text class="note" x="160" y="176" text-anchor="middle">learned messages</text>
+        <line class="ar" x1="66" y1="151" x2="66" y2="200"/>
+        <line class="ar" x1="254" y1="151" x2="254" y2="200"/>
+        <line class="ar" x1="66" y1="200" x2="254" y2="200"/>
+        <line class="ar" x1="160" y1="200" x2="160" y2="238"/>
+        <path class="ah" d="M156.5,238 L160,245 L163.5,238 Z"/>
+        <rect class="bx-red" x="1" y="246" width="318" height="54"/>
+        <text class="lbl lbl-red" x="160" y="278" text-anchor="middle">ONE MODEL OF THE SCENE?</text>
       </svg>
 
-      <figcaption>Collision-detection datasets and models from fixed roadway cameras. Accuracy, AUC-ROC, and mAP are reported on held-out data and are not directly comparable across stages. Sources: [1], [2].</figcaption>
+      <figcaption>Concept for my Ph.D. research. Each sensor on one device feeds its own learner, or agent; agents are software, not separate machines, and no language is used. The example pairing is a drone's camera and thermal imager. The same setup applies to a wearable's pulse, motion, and temperature sensors.</figcaption>
     </figure>
 
     <div class="cols">
       <div>
-        <h3 class="col-head">Foundation models for roadway collision detection</h3>
-        <p class="meta">With V. Frants, S. Agaian, K. Panetta · <span class="status">In progress</span></p>
-        <p class="desc">A parameter-efficient framework for adapting video foundation models to fixed-camera collision detection, using quaternion block-circulant adapters and statistically grounded cross-benchmark evaluation.</p>
+        <h3 class="col-head">Multi-sensor agents</h3>
+        <p class="meta">Ph.D. research · <span class="status">In development</span></p>
+        <p class="desc">Separate learners for each sensor that learn to communicate, tested on whether they converge on one model of the world. Aimed at drone reconnaissance, real-time medical wearables, and camera-free patient monitoring.</p>
       </div>
       <div>
         <h3 class="col-head">SocialVR</h3>
         <p class="meta">With K. Panetta, M. Dolce · <span class="status">In progress</span></p>
-        <p class="desc">A multimodal AI training tool for doctor–patient interaction. Sentiment detection from conversation, and fusion of video with eye-tracking data.</p>
+        <p class="desc">An interactive, multimodal AI training tool for doctor–patient communication. Sentiment detection from conversation, and fusion of video with eye-tracking data.</p>
       </div>
       <div>
-        <h3 class="col-head">Dental instrument inspection</h3>
-        <p class="meta">Sengupta et al. · <span class="status">Submitted</span></p>
-        <p class="desc">Deep learning for cassette classification, instrument detection, and damaged-tool screening. I designed the photographic setup and image-processing workflow for the dataset.</p>
+        <h3 class="col-head"><a href="https://github.com/LauraEKaplan/Sensor_Sync_Uncertainty">Sensor synchronization uncertainty</a></h3>
+        <p class="meta">With S. Mallavarapu · <span class="status">In progress</span></p>
+        <p class="desc">When wearable eye-tracking and head-motion streams drift out of sync, models that combine them get worse. Estimates the offset with error bars and tests uncertainty-aware fusion on the Gaze-in-Wild dataset.</p>
       </div>
     </div>
   </div>
