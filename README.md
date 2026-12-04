@@ -16,6 +16,7 @@ one accent color, and hairline figures.
 | `index.html` | Overview page: research direction, figure, publications, talks, teaching, background |
 | `cv.html` | Full CV, following the wording and section order of the CV document (no phone number or address) |
 | `site.css` | Shared styles for both pages |
+| `robots.txt`, `sitemap.xml` | Tell search engines to index both pages |
 | `CNAME` | Tells GitHub Pages to serve the site at `lauraekaplan.com` |
 | `.nojekyll` | Serves the files as-is, without a Jekyll build step |
 
