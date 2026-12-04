@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laura E. Kaplan</title>
+<meta name="description" content="Laura E. Kaplan, Ph.D. student in Electrical and Computer Engineering at Tufts University. Computer vision and multimodal AI.">
+<meta property="og:title" content="Laura E. Kaplan">
+<meta property="og:description" content="Ph.D. student in Electrical and Computer Engineering at Tufts University. Computer vision and multimodal AI.">
+<meta property="og:url" content="https://lauraekaplan.com/">
+<link rel="canonical" href="https://lauraekaplan.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FEFEF5'/%3E%3Crect x='5.5' y='5.5' width='21' height='21' fill='none' stroke='%239B1C1C' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #FEFEF5;
+    --panel: #ECEBE5;
+    --ink: #1f1e1c;
+    --ink-2: #5f5e58;
+    --caption: #66655f;
+    --hair: #bdbbb2;
+    --rule: #E6E5DF;
+    --tick: #8a8982;
+    --red: #9B1C1C;
+    --link: #3D5A80;
+    --link-hover: #2b4160;
+    --serif: "EB Garamond", Garamond, Georgia, serif;
+    --sans: "Cabin", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.45;
+    font-variant-numeric: oldstyle-nums;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 1056px; margin: 0 auto; padding: 0 28px; }
+
+  a { color: var(--link); text-decoration: none; transition: color 120ms; }
+  a:hover, a:focus-visible { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:focus-visible { outline: 1px solid var(--link); outline-offset: 2px; }
+
+  .kicker {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 0 0 10px;
+  }
+  .sc { font-variant-caps: small-caps; letter-spacing: 0.05em; }
+  .muted { color: var(--ink-2); }
+  .red { color: var(--red); }
+
+  /* ---------- nav: a kicker row, not a bar ---------- */
+  nav.top { padding: 32px 0 0; }
+  nav.top ul { list-style: none; margin: 0 auto; padding-top: 0; padding-bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  nav.top a { color: var(--ink-2); }
+  nav.top a:hover, nav.top a:focus-visible { color: var(--link-hover); text-decoration: none; }
+
+  /* ---------- masthead ---------- */
+  header.mast { padding: 64px 0 56px; }
+  h1 {
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1.05;
+    margin: 0 0 14px;
+    letter-spacing: -0.005em;
+  }
+  .standfirst { font-size: 24px; line-height: 1.3; max-width: 34ch; margin: 0; }
+
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: 40px; }
+  .cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 40px; }
+  .span-2 { grid-column: span 2; }
+
+  .intro-lead { font-size: 23px; line-height: 1.38; margin: 0; }
+  .intro-lead + .intro-lead { margin-top: 0.7em; }
+
+  p { margin: 0 0 0.8em; }
+  .lead-in { margin: 0 0 1em; }
+
+  /* ---------- sections ---------- */
+  section.band { border-top: 2px solid var(--rule); padding: 56px 0 60px; }
+  h2 {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0 0 18px;
+  }
+  h3 {
+    font-weight: 400;
+    font-size: 18px;
+    margin: 0;
+  }
+  .col-head { font-style: italic; font-size: 21px; margin: 0 0 12px; font-weight: 400; }
+
+  /* ---------- entries ---------- */
+  .entries { list-style: none; margin: 0; padding: 0; }
+  .entries > li { margin: 0 0 22px; }
+  .entries > li:last-child { margin-bottom: 0; }
+  .meta { color: var(--ink-2); font-size: 16px; line-height: 1.4; }
+  .when { font-variant-numeric: lining-nums tabular-nums; }
+  .desc { margin: 4px 0 0; }
+
+  /* publications */
+  ol.refs { list-style: none; margin: 0; padding: 0; counter-reset: ref; max-width: 760px; }
+  ol.refs > li { position: relative; padding-left: 44px; margin: 0 0 26px; counter-increment: ref; }
+  ol.refs > li::before {
+    content: "[" counter(ref) "]";
+    position: absolute; left: 0; top: 0;
+    color: var(--ink-2);
+    font-variant-numeric: lining-nums;
+  }
+  .authors { color: var(--ink-2); }
+  .authors .me { color: var(--ink); }
+  .venue { font-style: italic; }
+  .status { font-family: var(--sans); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-left: 4px; white-space: nowrap; }
+
+  /* ---------- figure ---------- */
+  figure.fig { margin: 8px 0 48px; }
+  .fig-title { font-style: italic; font-size: 21px; margin: 0 0 18px; }
+  figure.fig svg { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 13px; color: var(--caption); line-height: 1.45; margin-top: 14px; max-width: 70ch; font-variant-numeric: lining-nums; }
+  figure.fig .fig-tall { display: none; }
+
+  /* ---------- panel ---------- */
+  .panel { background: var(--panel); padding: 56px 0 60px; }
+  .panel .entries > li { margin-bottom: 16px; }
+  .panel p { margin-bottom: 0.6em; }
+
+  footer.foot { padding: 32px 0 48px; }
+  footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+
+  /* ---------- phone ---------- */
+  @media (max-width: 860px) {
+    .cols, .cols-2 { grid-template-columns: minmax(0, 1fr); }
+    .span-2 { grid-column: auto; }
+    h1 { font-size: 40px; }
+    .standfirst { font-size: 22px; }
+    .intro-lead { font-size: 21px; }
+    header.mast { padding: 48px 0 44px; }
+    section.band, .panel { padding: 44px 0 48px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    figure.fig .fig-wide { display: none; }
+    figure.fig .fig-tall { display: block; }
+    ol.refs > li { padding-left: 36px; }
+  }
+
+  @media print {
+    nav.top { display: none; }
+    body { font-size: 11pt; }
+    section.band, .panel { padding: 20pt 0; break-inside: avoid-page; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top kicker" aria-label="Sections">
+  <ul class="wrap">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#talks">Talks &amp; service</a></li>
+    <li><a href="#teaching">Teaching &amp; experience</a></li>
+    <li><a href="#background">Background</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="mast"><div class="wrap">
+  <p class="kicker">Tufts University · Electrical and Computer Engineering</p>
+  <h1>Laura E. Kaplan</h1>
+  <p class="standfirst">Ph.D. student working on computer vision and multimodal&nbsp;AI.</p>
+</div></header>
+
+<!-- ============ INTRO: three folded panels ============ -->
+<section class="band" aria-label="Introduction">
+  <div class="wrap cols">
+    <div>
+      <p class="intro-lead">I build datasets and models for computer vision, mostly for video of events that are rare, fast, and hard to label.</p>
+      <p class="intro-lead">Much of my work is on roadway collisions. The question I keep coming back to:</p>
+      <p class="intro-lead red">Can a model adapted from general video recognize the one moment that matters: the instant of impact?</p>
+    </div>
+
+    <div>
+      <h2>Areas of work</h2>
+      <p class="lead-in"><span class="sc">Collision detection.</span> Spatio-temporal datasets and video models for fixed roadway cameras.</p>
+      <p class="lead-in"><span class="sc">Multimodal fusion.</span> Combining video, gaze, and other signals, including eye-tracking from clinical conversations.</p>
+      <p class="lead-in"><span class="sc">Annotation systems.</span> Tools that turn expert judgment into training data, from dental radiographs to traffic clips.</p>
+      <p class="lead-in"><span class="sc">Efficient adaptation.</span> Parameter-efficient methods for fitting video foundation models to narrow domains.</p>
+    </div>
+
+    <div>
+      <h2>Now</h2>
+      <p>Graduate Research Assistant in the <span class="sc">VSSL</span> Laboratory of Prof. Karen Panetta, Tufts University.</p>
+      <p>Stern Endowed Graduate Research Fellow, <span class="when">2026</span>.</p>
+      <p>Reviewer, <span class="sc">SPAR-3D</span> Workshop at <span class="sc">CVPR</span> <span class="when">2026</span>.</p>
+      <p style="margin-top:1.2em"><a href="mailto:Laura.Kaplan@tufts.edu">Laura.Kaplan@tufts.edu</a></p>
+      <!-- To offer a downloadable CV, add a phone-free PDF named cv.pdf to this folder and uncomment:
+      <p><a href="cv.pdf">Curriculum vitae (PDF)</a></p> -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section class="band" id="research">
+  <div class="wrap">
+    <p class="kicker">Research</p>
+
+    <figure class="fig">
+      <p class="fig-title">Each dataset narrowed the question, from <em>whether</em> a collision happened to <em>where</em> and <em>when</em>.</p>
+
+      <!-- wide diagram (desktop) -->
+      <svg class="fig-wide" viewBox="0 0 1000 160" role="img" aria-labelledby="figw-t figw-d">
+        <title id="figw-t">Collision-detection research line</title>
+        <desc id="figw-d">Three stages connected by arrows: the CUNY-CVD dataset of 2024, the TC-CVD dataset of 2026, and foundation-model adaptation, which is in progress and highlighted.</desc>
+        <style>
+          .bx { fill: #FEFEF5; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+          .bx-red { fill: #FEFEF5; stroke: #9B1C1C; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+          .ar { stroke: #8a8982; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+          .ah { fill: #8a8982; }
+          .lbl { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 17px; letter-spacing: 0.06em; fill: #1f1e1c; font-variant-numeric: lining-nums; }
+          .lbl-red { fill: #9B1C1C; }
+          .note { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 15px; fill: #5f5e58; font-variant-numeric: lining-nums; }
+        </style>
+        <!-- boxes -->
+        <rect class="bx" x="1" y="10" width="270" height="62"/>
+        <text class="lbl" x="136" y="37" text-anchor="middle">CUNY-CVD · 2024</text>
+        <text class="lbl" x="136" y="58" text-anchor="middle">DID A COLLISION OCCUR?</text>
+
+        <rect class="bx" x="365" y="10" width="270" height="62"/>
+        <text class="lbl" x="500" y="37" text-anchor="middle">TC-CVD · 2026</text>
+        <text class="lbl" x="500" y="58" text-anchor="middle">WHERE, AND AT WHICH FRAME?</text>
+
+        <rect class="bx-red" x="729" y="10" width="270" height="62"/>
+        <text class="lbl lbl-red" x="864" y="37" text-anchor="middle">FOUNDATION MODELS</text>
+        <text class="lbl lbl-red" x="864" y="58" text-anchor="middle">ADAPTED TO THE ROADWAY</text>
+
+        <!-- arrows -->
+        <line class="ar" x1="271" y1="41" x2="357" y2="41"/>
+        <path class="ah" d="M357,37.5 L364,41 L357,44.5 Z"/>
+        <line class="ar" x1="635" y1="41" x2="721" y2="41"/>
+        <path class="ah" d="M721,37.5 L728,41 L721,44.5 Z"/>
+
+        <!-- notes under each box -->
+        <text class="note" x="136" y="104" text-anchor="middle">2,097 clips from 1,013 videos</text>
+        <text class="note" x="136" y="126" text-anchor="middle">clip-level labels</text>
+        <text class="note" x="136" y="148" text-anchor="middle">UniFormerV2: 76.2% accuracy</text>
+
+        <text class="note" x="500" y="104" text-anchor="middle">impact keyframes, bounding boxes,</text>
+        <text class="note" x="500" y="126" text-anchor="middle">scene metadata</text>
+        <text class="note" x="500" y="148" text-anchor="middle">VideoMAE: 93.06 AUC-ROC · YOLOv8m: 0.548 mAP@0.5</text>
+
+        <text class="note" x="864" y="104" text-anchor="middle">quaternion block-circulant adapters</text>
+        <text class="note" x="864" y="126" text-anchor="middle">cross-benchmark evaluation</text>
+        <text class="note" x="864" y="148" text-anchor="middle">in progress</text>
+      </svg>
+
+      <!-- tall diagram (phone) -->
+      <svg class="fig-tall" viewBox="0 0 320 408" role="img" aria-labelledby="figt-t">
+        <title id="figt-t">Collision-detection research line: CUNY-CVD (2024), then TC-CVD (2026), then foundation-model adaptation (in progress).</title>
+        <style>
+          .bx { fill: #FEFEF5; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+          .bx-red { fill: #FEFEF5; stroke: #9B1C1C; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+          .ar { stroke: #8a8982; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+          .ah { fill: #8a8982; }
+          .lbl { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 14px; letter-spacing: 0.06em; fill: #1f1e1c; font-variant-numeric: lining-nums; }
+          .lbl-red { fill: #9B1C1C; }
+          .note { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 13.5px; fill: #5f5e58; font-variant-numeric: lining-nums; }
+        </style>
+        <rect class="bx" x="1" y="1" width="318" height="54"/>
+        <text class="lbl" x="160" y="23" text-anchor="middle">CUNY-CVD · 2024</text>
+        <text class="lbl" x="160" y="43" text-anchor="middle">DID A COLLISION OCCUR?</text>
+        <text class="note" x="160" y="78" text-anchor="middle">2,097 clips · UniFormerV2: 76.2% accuracy</text>
+        <line class="ar" x1="160" y1="90" x2="160" y2="122"/>
+        <path class="ah" d="M156.5,122 L160,129 L163.5,122 Z"/>
+
+        <rect class="bx" x="1" y="131" width="318" height="54"/>
+        <text class="lbl" x="160" y="153" text-anchor="middle">TC-CVD · 2026</text>
+        <text class="lbl" x="160" y="173" text-anchor="middle">WHERE, AND AT WHICH FRAME?</text>
+        <text class="note" x="160" y="208" text-anchor="middle">impact keyframes, boxes, scene metadata</text>
+        <text class="note" x="160" y="228" text-anchor="middle">VideoMAE: 93.06 AUC-ROC</text>
+        <text class="note" x="160" y="248" text-anchor="middle">YOLOv8m: 0.548 mAP@0.5</text>
+        <line class="ar" x1="160" y1="260" x2="160" y2="292"/>
+        <path class="ah" d="M156.5,292 L160,299 L163.5,292 Z"/>
+
+        <rect class="bx-red" x="1" y="301" width="318" height="54"/>
+        <text class="lbl lbl-red" x="160" y="323" text-anchor="middle">FOUNDATION MODELS</text>
+        <text class="lbl lbl-red" x="160" y="343" text-anchor="middle">ADAPTED TO THE ROADWAY</text>
+        <text class="note" x="160" y="378" text-anchor="middle">quaternion block-circulant adapters</text>
+        <text class="note" x="160" y="398" text-anchor="middle">cross-benchmark evaluation · in progress</text>
+      </svg>
+
+      <figcaption>Collision-detection datasets and models from fixed roadway cameras. Accuracy, AUC-ROC, and mAP are reported on held-out data and are not directly comparable across stages. Sources: [1], [2].</figcaption>
+    </figure>
+
+    <div class="cols">
+      <div>
+        <h3 class="col-head">Foundation models for roadway collision detection</h3>
+        <p class="meta">With V. Frants, S. Agaian, K. Panetta · <span class="status">In progress</span></p>
+        <p class="desc">A parameter-efficient framework for adapting video foundation models to fixed-camera collision detection, using quaternion block-circulant adapters and statistically grounded cross-benchmark evaluation.</p>
+      </div>
+      <div>
+        <h3 class="col-head">SocialVR</h3>
+        <p class="meta">With K. Panetta, M. Dolce · <span class="status">In progress</span></p>
+        <p class="desc">A multimodal AI training tool for doctor–patient interaction. Sentiment detection from conversation, and fusion of video with eye-tracking data.</p>
+      </div>
+      <div>
+        <h3 class="col-head">Dental instrument inspection</h3>
+        <p class="meta">Sengupta et al. · <span class="status">Submitted</span></p>
+        <p class="desc">Deep learning for cassette classification, instrument detection, and damaged-tool screening. I designed the photographic setup and image-processing workflow for the dataset.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section class="band" id="publications">
+  <div class="wrap">
+    <p class="kicker">Publications</p>
+    <h2>Papers</h2>
+    <ol class="refs">
+      <li>
+        <span class="authors"><span class="me">L. E. Kaplan</span>, V. Frants, S. Agaian, and K. Panetta.</span>
+        “TC-CVD: a spatio-temporal collision video dataset for roadway surveillance.”
+        <span class="venue">Multimodal Image Exploitation and Learning 2026</span>, SPIE, Apr. 2026, paper 14027-2.
+        <div class="meta desc">Extends CUNY-CVD with point-of-impact keyframes, impact-region bounding boxes, and scene metadata (weather, lighting, viewpoint, density).</div>
+      </li>
+      <li>
+        <span class="authors"><span class="me">L. E. Kaplan</span>, V. Frants, and S. Agaian.</span>
+        “Comprehensive urban navigation and yielding: video dataset for enhanced collision and anomaly detection in real-world traffic scenarios.”
+        <span class="venue">Multimodal Image Exploitation and Learning 2024</span>, SPIE, Jun. 2024, pp. 182–192.
+        <a href="https://doi.org/10.1117/12.3020191">doi:10.1117/12.3020191</a>
+        <div class="meta desc">A static third-person video dataset of 2,097 annotated clips, released in ActivityNet and Kinetics-400 formats.</div>
+      </li>
+      <li>
+        <span class="authors"><span class="me">L. E. Kaplan</span> and L. Petingi.</span>
+        “Revisiting spectral clustering techniques on images: 2-k way vs. k-way partitioning.”
+        <span class="venue">International Conference on Computational Science and Computational Intelligence (CSCI)</span>, Las Vegas, NV, 2023.
+        <div class="meta desc">Shows that two eigenvectors, including the Fiedler vector, give better image clustering than the traditional k-way approach.</div>
+      </li>
+      <li>
+        <span class="authors">A. Sengupta, H. Anderson, S. Irias, <span class="me">L. E. Kaplan</span>, Z. Vandervelde, K. Panetta, and N. Karimbux.</span>
+        “Deep learning for intelligent dental instrument inspection, recognition, and safety.”
+        <span class="status">Submitted, Scientific Reports</span>
+      </li>
+    </ol>
+
+    <h2 style="margin-top:44px">Peer-reviewed presentations</h2>
+    <ol class="refs" style="counter-reset: ref 4">
+      <li>
+        <span class="authors"><span class="me">L. E. Kaplan</span>, K. Panetta, and M. Dolce.</span>
+        “Integrating AI/VR to teach person-centered communication in dental education.”
+        Oral presentation, <span class="venue">2026 IADR/AADOCR/CADR General Session &amp; Exhibition</span>, San Diego, CA, Mar. 27, 2026.
+      </li>
+      <li>
+        <span class="authors"><span class="me">L. E. Kaplan</span> and L. Petingi.</span>
+        “Revisiting spectral clustering techniques on images: 2-k way vs. k-way partitioning.”
+        Oral presentation, <span class="venue">27th International Conference on Image Processing, Computer Vision, &amp; Pattern Recognition (ICVP)</span>, CSCE, Las Vegas, NV, Jul. 2023.
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ TALKS & SERVICE ============ -->
+<section class="band" id="talks">
+  <div class="wrap cols">
+    <div class="span-2">
+      <p class="kicker">Talks &amp; service</p>
+      <h2>Invited speaking</h2>
+      <ul class="entries">
+        <li><h3>Improved datasets and vision techniques for real-world-ready collision detection AI</h3>
+          <div class="meta">Tufts and NEITS Transportation Technology Event, panel speaker · <span class="when">Jul 2025</span></div></li>
+        <li><h3>Graduate Open House Student Panel</h3>
+          <div class="meta">Tufts University School of Engineering, facilitator and speaker · <span class="when">Oct 2025</span></div></li>
+        <li><h3>Valedictorian address</h3>
+          <div class="meta">CUNY College of Staten Island, Commencement · <span class="when">May 2024</span></div></li>
+        <li><h3>Revisiting spectral clustering techniques on images</h3>
+          <div class="meta">CUNY graduate course, Graph-Based Analysis for Big Data in Social Networks · <span class="when">Nov 2023</span></div></li>
+        <li><h3>Augmented and enhanced collision video dataset</h3>
+          <div class="meta">U.S. Department of Transportation, grant progress presentation · <span class="when">Aug 2023</span></div></li>
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">&nbsp;</p>
+      <h2>Refereeing</h2>
+      <p>Reviewer, 1st <span class="sc">SPAR-3D</span> Workshop, IEEE/CVF Conference on Computer Vision and Pattern Recognition (<span class="sc">CVPR</span>), <span class="when">2026</span>. Three manuscripts.</p>
+      <h2 style="margin-top:32px">Societies</h2>
+      <p><span class="sc">IEEE.</span> Women in Engineering; Computational Intelligence, Signal Processing, and Computer Societies.</p>
+      <p><span class="sc">ACM.</span> Association for Computing Machinery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEACHING & EXPERIENCE ============ -->
+<section class="band" id="teaching">
+  <div class="wrap">
+    <p class="kicker">Teaching &amp; experience</p>
+    <div class="cols">
+      <div>
+        <h2>Mentorship</h2>
+        <ul class="entries">
+          <li><h3>Senior capstone mentor, Computer Science</h3>
+            <div class="meta">Tufts VSSL Laboratory · <span class="when">2025–26</span></div>
+            <p class="desc">Guided four students redesigning a multimodal dental radiograph annotation interface. Their extended abstract advanced to full-paper development at HKN 2026.</p></li>
+          <li><h3>Senior capstone mentor, Data Science</h3>
+            <div class="meta">Tufts VSSL Laboratory · <span class="when">2025–26</span></div>
+            <p class="desc">Advised a project predicting abnormality segmentation masks from dental radiographs.</p></li>
+          <li><h3>Computer science and mathematics tutor</h3>
+            <div class="meta">CUNY College of Staten Island · <span class="when">2022–23</span></div>
+            <p class="desc">Calculus through linear algebra, probability, discrete math, data structures, assembly, databases.</p></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Research positions</h2>
+        <ul class="entries">
+          <li><h3>Graduate research assistant</h3>
+            <div class="meta">Tufts University, VSSL Laboratory (K. Panetta) · <span class="when">2024–</span></div>
+            <p class="desc">Multimodal signal fusion, interface frameworks for multimodal AI, and spatio-temporal anomaly detection.</p></li>
+          <li><h3>Computer vision research assistant</h3>
+            <div class="meta">Research Foundation of CUNY (S. Agaian) · <span class="when">2023–24</span></div>
+            <p class="desc">Deep learning for bacteria classification and traffic incident reporting. Built a public collision database.</p></li>
+          <li><h3>Computer vision research intern</h3>
+            <div class="meta">Tufts University, VSSL Laboratory (K. Panetta, A. Rao) · <span class="when">2023</span></div>
+            <p class="desc">Built a Java dental annotation interface with the Tufts School of Dental Medicine.</p></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projects</h2>
+        <p class="lead-in"><span class="sc">Present.AI.</span> A real-time public-speaking coach that combines pose estimation, transcription, and sentiment to give feedback on posture, pace, and confidence. <span class="meta when">2024</span></p>
+        <p class="lead-in"><span class="sc">Solar panel inspection.</span> Image-based maintenance flagging for polycrystalline panels, with about 97% precision. <span class="meta when">2023</span></p>
+        <p class="lead-in"><span class="sc">Dental annotation software.</span> Multi-user radiograph annotation with polygonal selection, built for licensing and teaching. <span class="meta when">2023</span></p>
+        <p class="lead-in"><span class="sc">Before engineering.</span> Five years as a self-employed photo restoration artist: reconstructing damaged images, colorizing photographs from the 1930s, and retouching for print. <span class="meta when">2017–22</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACKGROUND PANEL ============ -->
+<section class="panel" id="background">
+  <div class="wrap cols">
+    <div>
+      <p class="kicker">Education</p>
+      <ul class="entries">
+        <li><h3>Ph.D., Electrical and Computer Engineering</h3>
+          <div class="meta">Tufts University · expected <span class="when">2030</span></div></li>
+        <li><h3>M.S., Electrical and Computer Engineering</h3>
+          <div class="meta">Tufts University · <span class="when">2026</span></div></li>
+        <li><h3>B.S., Computer Science (honors), and B.S., Mathematics</h3>
+          <div class="meta">CUNY College of Staten Island · <span class="when">2024</span> · Valedictorian</div></li>
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">Awards &amp; leadership</p>
+      <ul class="entries">
+        <li>Stern Endowed Graduate Research Fellowship, Tufts <span class="meta when">2026</span></li>
+        <li>Valedictorian, CUNY College of Staten Island <span class="meta when">2024</span></li>
+        <li>Warren G. Simmons Memorial Award, Computer Science <span class="meta when">2024</span></li>
+        <li>Ercument Ozizmir Memorial Award, Mathematics <span class="meta when">2024</span></li>
+        <li>Mathematics Departmental Award <span class="meta when">2022</span></li>
+        <li>Outstanding Student Leadership Award <span class="meta when">2021</span></li>
+        <li>Founder and President, Women in Technology, CSI <span class="meta when">2020–24</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">Tools</p>
+      <p><span class="sc">Languages.</span> Python, C++, Java, MATLAB, C, SQL.</p>
+      <p><span class="sc">Frameworks.</span> PyTorch, TensorFlow, OpenCV, MMAction2, Hugging Face, CUDA, scikit-learn.</p>
+      <p><span class="sc">Image craft.</span> Photoshop, Lightroom, InDesign, Illustrator, DaVinci Resolve.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot kicker" id="contact">
+  <div class="wrap">
+    <span><a href="mailto:Laura.Kaplan@tufts.edu">Laura.Kaplan@tufts.edu</a></span>
+    <span>Tufts University · Medford, MA</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
