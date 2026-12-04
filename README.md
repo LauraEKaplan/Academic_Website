@@ -13,7 +13,9 @@ print adapted to screen, with serif text, one accent color, and hairline figures
 
 | File | What it does |
 |---|---|
-| `index.html` | The whole site: content, styles, and the inline SVG research diagram |
+| `index.html` | Overview page: research direction, figure, publications, talks, teaching, background |
+| `cv.html` | Full CV, following the wording and section order of the CV document (no phone number or address) |
+| `site.css` | Shared styles for both pages |
 | `CNAME` | Tells GitHub Pages to serve the site at `lauraekaplan.com` |
 | `.nojekyll` | Serves the files as-is, without a Jekyll build step |
 
@@ -33,11 +35,13 @@ GitHub (main branch) --> GitHub Pages --> lauraekaplan.com
 
 ## Updating the site
 
-1. Edit `index.html` and open it in a browser to check it.
+1. Edit `index.html`, `cv.html`, or `site.css` and open the page in a browser to check it.
+   When the CV document changes, update `cv.html` to match.
 2. Commit and push to `main`. GitHub Pages republishes in about a minute.
 
 To offer a downloadable CV, add a PDF named `cv.pdf` (without phone number or personal email)
-and uncomment the link in the "Now" column of `index.html`.
+and uncomment the link in the "Now" column of `index.html`. The Full CV page also has a print button
+that saves a clean PDF from the browser.
 
 ## Established rules
 
