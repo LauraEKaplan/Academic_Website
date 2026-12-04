@@ -3,11 +3,11 @@
 **Laura Kaplan**
 Personal academic site · [lauraekaplan.com](https://lauraekaplan.com)
 
-## An academic CV, set like a journal essay
+## Personal academic website
 
-A single static page covering research, publications, talks, teaching, and background.
-The design follows the "Who Reviews the Reviewers" house style: Tufte-style editorial
-print adapted to screen, with serif text, one accent color, and hairline figures.
+Two static pages: an overview of research, publications, talks, teaching, and background,
+and a full CV. The design follows the "Who Reviews the Reviewers" brochure style: serif text,
+one accent color, and hairline figures.
 
 ## Contents
 

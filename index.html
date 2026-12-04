@@ -39,17 +39,17 @@
 <section class="band" aria-label="Introduction">
   <div class="wrap cols">
     <div>
-      <p class="intro-lead">I build models that combine many sensors, for settings where any one of them can fail: medical wearables, interactive clinical tools, and drones.</p>
-      <p class="intro-lead">My earlier work was on video datasets and detection. The question I am turning to now:</p>
-      <p class="intro-lead red">When many learners with different sensors observe the same world, do they build one model of it, and can they find their way to parts none of them senses?</p>
+      <p class="intro-lead">I work on computer vision and machine learning for devices that carry several sensors, such as medical wearables, interactive clinical tools, and drones.</p>
+      <p class="intro-lead">My earlier research built and tested video datasets for detection. The question I am working on now:</p>
+      <p class="intro-lead red">When many learners with different sensors observe the same world, do they build one model of it, and can they use messages to reach the parts of it that none of them senses?</p>
     </div>
 
     <div>
       <h2>Areas of work</h2>
-      <p class="lead-in"><span class="sc">Multi-sensor agents.</span> Many small learners spread across a device's sensors, exchanging learned messages, so sensors can be added, lost, or swapped without retraining the rest.</p>
-      <p class="lead-in"><span class="sc">World-model scope.</span> What a shared latent space can hold given what the sensors reach, where agents agree within it, and how they navigate it.</p>
-      <p class="lead-in"><span class="sc">Medical sensing.</span> Real-time wearables that keep reading heart rate through motion and cold, and interactive clinical tools that fuse video with eye-tracking.</p>
-      <p class="lead-in"><span class="sc">Defense and security.</span> Drone reconnaissance that keeps tracking a target when smoke or darkness blinds the camera, or the target blends into the thermal background.</p>
+      <p class="lead-in"><span class="sc">Multi-sensor agents.</span> Small separate learners, called agents, that receive data from a device's sensors and exchange learned messages. A sensor can be added, removed, or replaced without retraining the others.</p>
+      <p class="lead-in"><span class="sc">World-model scope.</span> How much of the world a shared latent space can represent, given what the sensors measure. Where the agents agree in that space, and how they move through it.</p>
+      <p class="lead-in"><span class="sc">Medical sensing.</span> Wearables that report heart rate correctly while the wearer moves, and clinical training tools that combine video with eye-tracking data.</p>
+      <p class="lead-in"><span class="sc">Defense and security.</span> Drones that keep tracking a target when smoke or darkness blocks the camera, or when the target matches the background temperature.</p>
     </div>
 
     <div>
@@ -70,11 +70,11 @@
     <p class="kicker">Research</p>
 
     <figure class="fig">
-      <p class="fig-title">A world model reaches only as far as its agents can sense, or can tell one another.</p>
+      <p class="fig-title">What a shared world model can contain depends on what the sensors measure and what the agents tell each other.</p>
 
       <div class="cols-2 fig-pair">
         <div>
-          <p class="panel-head">Rich sensors. Do agents agree where their scopes overlap?</p>
+          <p class="panel-head">Rich sensors. Do the agents agree where their sensors overlap?</p>
           <svg viewBox="0 0 420 340" role="img" aria-labelledby="fa-t fa-d">
             <title id="fa-t">Rich sensors</title>
             <desc id="fa-d">Inside a frame labeled world model, three large overlapping boxes mark the parts of the world reachable by a camera, a LiDAR, and a thermal imager. The region all three share is highlighted and asks whether the agents agree there.</desc>
@@ -101,7 +101,7 @@
           </svg>
         </div>
         <div>
-          <p class="panel-head">Narrow sensors. Can messages reach what none can sense?</p>
+          <p class="panel-head">Narrow sensors. Can messages cover what no single sensor measures?</p>
           <svg viewBox="0 0 420 340" role="img" aria-labelledby="fb-t fb-d">
             <title id="fb-t">Narrow sensors</title>
             <desc id="fb-d">Inside the same frame, four small boxes at the corners mark narrow sensors: an 8 by 8 thermal array, a single range beam, WiFi, and radar. Arrows for learned messages link them in a ring around an empty center, labeled as reached only through messages.</desc>
@@ -141,24 +141,24 @@
         </div>
       </div>
 
-      <figcaption>Concept for my Ph.D. research. Any number of sensors (n) feed any number of small software agents (m) on one device; agents are learners, not separate machines, and no language is used. Each box is the part of the world one sensor can reach. The questions are how much of the world a shared model can cover, and how agents find their way to the parts they cannot sense. Applications include drones pairing cameras with thermal imagers, wearables combining pulse, motion, and temperature, and camera-free patient monitoring with radar and WiFi.</figcaption>
+      <figcaption>Concept for my Ph.D. research. Any number of sensors (n) feed any number of software agents (m) on one device. The agents are learners that run on that device, and no language is used. Each box marks the part of the world one sensor can measure. Left: rich sensors with large overlaps. Right: narrow sensors with little overlap, connected by learned messages. Example uses: a drone with a camera and a thermal imager, a wearable with pulse, motion, and temperature sensors, and a patient monitor that uses radar and WiFi in place of cameras.</figcaption>
     </figure>
 
     <div class="cols">
       <div>
         <h3 class="col-head">Multi-sensor agents</h3>
         <p class="meta">Ph.D. research · <span class="status">In development</span></p>
-        <p class="desc">Teams of small learners across many sensors, tested on whether they converge on one world model, how far it reaches, and how they navigate it through messages. Aimed at drone reconnaissance, real-time medical wearables, and camera-free patient monitoring.</p>
+        <p class="desc">Small learners on one device, each receiving data from different sensors. The research tests whether they arrive at one world model, how much of the world it covers, and how they use messages to move through it. Intended for drone reconnaissance, medical wearables, and patient monitoring without cameras.</p>
       </div>
       <div>
         <h3 class="col-head">SocialVR</h3>
         <p class="meta">With K. Panetta, M. Dolce · <span class="status">In progress</span></p>
-        <p class="desc">An interactive, multimodal AI training tool for doctor–patient communication. Sentiment detection from conversation, and fusion of video with eye-tracking data.</p>
+        <p class="desc">A multimodal AI training tool for doctor-patient interaction. Working with multimodal data sources to develop sentiment analysis detection, and investigating fusion of video and gaze (eye-tracking) data.</p>
       </div>
       <div>
         <h3 class="col-head"><a href="https://github.com/LauraEKaplan/Sensor_Sync_Uncertainty">Sensor synchronization uncertainty</a></h3>
         <p class="meta">With S. Mallavarapu · <span class="status">In progress</span></p>
-        <p class="desc">When wearable eye-tracking and head-motion streams drift out of sync, models that combine them get worse. Estimates the offset with error bars and tests uncertainty-aware fusion on the Gaze-in-Wild dataset.</p>
+        <p class="desc">Wearable sensors rarely tick in perfect synchronization. When eye-tracking and head-motion streams drift apart, models that combine them can get worse. We estimate the offset between the streams with error bars and test uncertainty-aware fusion on the Gaze-in-Wild dataset.</p>
       </div>
     </div>
   </div>
@@ -174,20 +174,20 @@
         <span class="authors"><span class="me">L. E. Kaplan</span>, V. Frants, S. Agaian, and K. Panetta.</span>
         “TC-CVD: a spatio-temporal collision video dataset for roadway surveillance.”
         <span class="venue">Multimodal Image Exploitation and Learning 2026</span>, SPIE, Apr. 2026, paper 14027-2.
-        <div class="meta desc">Extends CUNY-CVD with point-of-impact keyframes, impact-region bounding boxes, and scene metadata (weather, lighting, viewpoint, density).</div>
+        <div class="meta desc">Extended the previously published CUNY-CVD collision video dataset into TC-CVD, a spatio-temporal roadway surveillance dataset with metadata labels.</div>
       </li>
       <li>
         <span class="authors"><span class="me">L. E. Kaplan</span>, V. Frants, and S. Agaian.</span>
         “Comprehensive urban navigation and yielding: video dataset for enhanced collision and anomaly detection in real-world traffic scenarios.”
-        <span class="venue">Multimodal Image Exploitation and Learning 2024</span>, SPIE, Jun. 2024, pp. 182–192.
+        <span class="venue">Multimodal Image Exploitation and Learning 2024</span>, SPIE, Jun. 2024, pp. 182-192.
         <a href="https://doi.org/10.1117/12.3020191">doi:10.1117/12.3020191</a>
-        <div class="meta desc">A static third-person video dataset of 2,097 annotated clips, released in ActivityNet and Kinetics-400 formats.</div>
+        <div class="meta desc">Produced and tested a static, third-person camera video dataset of 2,097 annotated clips for detection of collisions and anomalies in real-world traffic scenarios.</div>
       </li>
       <li>
         <span class="authors"><span class="me">L. E. Kaplan</span> and L. Petingi.</span>
         “Revisiting spectral clustering techniques on images: 2-k way vs. k-way partitioning.”
         <span class="venue">International Conference on Computational Science and Computational Intelligence (CSCI)</span>, Las Vegas, NV, 2023.
-        <div class="meta desc">Shows that two eigenvectors, including the Fiedler vector, give better image clustering than the traditional k-way approach.</div>
+        <div class="meta desc">Demonstrated that for the traditional Spectral Clustering algorithm, using two eigenvectors, including the Fiedler vector, yields better clustering than the traditional k-way approach.</div>
       </li>
       <li>
         <span class="authors">A. Sengupta, H. Anderson, S. Irias, <span class="me">L. E. Kaplan</span>, Z. Vandervelde, K. Panetta, and N. Karimbux.</span>
@@ -251,36 +251,36 @@
         <h2>Mentorship</h2>
         <ul class="entries">
           <li><h3>Senior capstone mentor, Computer Science</h3>
-            <div class="meta">Tufts VSSL Laboratory · <span class="when">2025–26</span></div>
-            <p class="desc">Guided four students redesigning a multimodal dental radiograph annotation interface. Their extended abstract advanced to full-paper development at HKN 2026.</p></li>
+            <div class="meta">Tufts VSSL Laboratory · <span class="when">2025-26</span></div>
+            <p class="desc">Mentored a four-student team redesigning a Java-based multimodal dental radiograph annotation interface. The team's extended abstract was approved for Phase 2 full-paper development at HKN 2026.</p></li>
           <li><h3>Senior capstone mentor, Data Science</h3>
-            <div class="meta">Tufts VSSL Laboratory · <span class="when">2025–26</span></div>
-            <p class="desc">Advised a project predicting abnormality segmentation masks from dental radiographs.</p></li>
+            <div class="meta">Tufts VSSL Laboratory · <span class="when">2025-26</span></div>
+            <p class="desc">Mentored a one-student capstone project using the Tufts Dental Database to predict abnormality segmentation masks from dental radiographs.</p></li>
           <li><h3>Computer science and mathematics tutor</h3>
-            <div class="meta">CUNY College of Staten Island · <span class="when">2022–23</span></div>
-            <p class="desc">Calculus through linear algebra, probability, discrete math, data structures, assembly, databases.</p></li>
+            <div class="meta">CUNY College of Staten Island · <span class="when">2022-23</span></div>
+            <p class="desc">Tutored undergraduate students in algebra, calculus, linear algebra, probability and statistics, discrete mathematics, data structures, assembly, and databases.</p></li>
         </ul>
       </div>
       <div>
         <h2>Research positions</h2>
         <ul class="entries">
           <li><h3>Graduate research assistant</h3>
-            <div class="meta">Tufts University, VSSL Laboratory (K. Panetta) · <span class="when">2024–</span></div>
-            <p class="desc">Multimodal signal fusion, interface frameworks for multimodal AI, and spatio-temporal anomaly detection.</p></li>
+            <div class="meta">Tufts University, VSSL Laboratory (K. Panetta) · <span class="when">2024-present</span></div>
+            <p class="desc">Machine learning research on multimodal signal fusion, interface frameworks for multimodal AI support, and spatio-temporal anomaly detection.</p></li>
           <li><h3>Computer vision research assistant</h3>
-            <div class="meta">Research Foundation of CUNY (S. Agaian) · <span class="when">2023–24</span></div>
-            <p class="desc">Deep learning for bacteria classification and traffic incident reporting. Built a public collision database.</p></li>
+            <div class="meta">Research Foundation of CUNY (S. Agaian) · <span class="when">2023-24</span></div>
+            <p class="desc">Deep learning applications in bacteria classification and traffic incident reporting. Produced a collision database for public dissemination.</p></li>
           <li><h3>Computer vision research intern</h3>
             <div class="meta">Tufts University, VSSL Laboratory (K. Panetta, A. Rao) · <span class="when">2023</span></div>
-            <p class="desc">Built a Java dental annotation interface with the Tufts School of Dental Medicine.</p></li>
+            <p class="desc">Developed a Java-based dental annotation interface for multimodal AI data collection with the Tufts School of Dental Medicine.</p></li>
         </ul>
       </div>
       <div>
         <h2>Projects</h2>
-        <p class="lead-in"><span class="sc">Present.AI.</span> A real-time public-speaking coach that combines pose estimation, transcription, and sentiment to give feedback on posture, pace, and confidence. <span class="meta when">2024</span></p>
-        <p class="lead-in"><span class="sc">Solar panel inspection.</span> Image-based maintenance flagging for polycrystalline panels, with about 97% precision. <span class="meta when">2023</span></p>
-        <p class="lead-in"><span class="sc">Dental annotation software.</span> Multi-user radiograph annotation with polygonal selection, built for licensing and teaching. <span class="meta when">2023</span></p>
-        <p class="lead-in"><span class="sc">Before engineering.</span> Five years as a self-employed photo restoration artist: reconstructing damaged images, colorizing photographs from the 1930s, and retouching for print. <span class="meta when">2017–22</span></p>
+        <p class="lead-in"><span class="sc">Present.AI.</span> A real-time AI public speaking coach using pose estimation, audio transcription, and sentiment analysis. Gives feedback on posture, confidence, and speech rate. <span class="meta when">2024</span></p>
+        <p class="lead-in"><span class="sc">Solar panel inspection.</span> Image-based maintenance and repair flagging for polycrystalline solar panels, using image processing, feature extraction, and classical machine learning. Precision of about 97%. <span class="meta when">2023</span></p>
+        <p class="lead-in"><span class="sc">Dental annotation software.</span> A Java-based dental radiograph annotation tool with multi-user support, data storage, and polygonal selection. <span class="meta when">2023</span></p>
+        <p class="lead-in"><span class="sc">Happy Camper.</span> A Java program with a JavaFX interface that finds camping locations in New York by distance, travel date, and live weather data. <span class="meta when">2021-22</span></p>
       </div>
     </div>
   </div>
@@ -288,6 +288,17 @@
 
 <!-- ============ BACKGROUND PANEL ============ -->
 <section class="panel" id="background">
+  <div class="wrap cols" style="margin-bottom:48px">
+    <div class="span-2">
+      <p class="kicker">Background</p>
+      <p>Before studying computer science, I worked for five years as a photographer, digital photo editor, and restoration artist. I restored damaged and destroyed photographs, colorized images from around 1930, and edited images for print and online advertising. That work with images is how I came to computer vision.</p>
+    </div>
+    <div>
+      <p class="kicker">Article</p>
+      <p><a href="https://engineering.tufts.edu/news-events/news/photo-restoration-computer-vision">From photo restoration to computer vision</a></p>
+      <p class="meta">Tufts School of Engineering</p>
+    </div>
+  </div>
   <div class="wrap cols">
     <div>
       <p class="kicker">Education</p>
@@ -309,14 +320,14 @@
         <li>Ercument Ozizmir Memorial Award, Mathematics <span class="meta when">2024</span></li>
         <li>Mathematics Departmental Award <span class="meta when">2022</span></li>
         <li>Outstanding Student Leadership Award <span class="meta when">2021</span></li>
-        <li>Founder and President, Women in Technology, CSI <span class="meta when">2020–24</span></li>
+        <li>Founder and President, Women in Technology, CSI <span class="meta when">2020-24</span></li>
       </ul>
     </div>
     <div>
       <p class="kicker">Tools</p>
       <p><span class="sc">Languages.</span> Python, C++, Java, MATLAB, C, SQL.</p>
       <p><span class="sc">Frameworks.</span> PyTorch, TensorFlow, OpenCV, MMAction2, Hugging Face, CUDA, scikit-learn.</p>
-      <p><span class="sc">Image craft.</span> Photoshop, Lightroom, InDesign, Illustrator, DaVinci Resolve.</p>
+      <p><span class="sc">Image editing.</span> Photoshop, Lightroom, InDesign, Illustrator, DaVinci Resolve.</p>
     </div>
   </div>
 </section>
