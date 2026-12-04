@@ -130,7 +130,8 @@
   .fig-title { font-style: italic; font-size: 21px; margin: 0 0 18px; }
   figure.fig svg { display: block; width: 100%; height: auto; }
   figcaption { font-size: 13px; color: var(--caption); line-height: 1.45; margin-top: 14px; max-width: 70ch; font-variant-numeric: lining-nums; }
-  figure.fig .fig-tall { display: none; }
+  .fig-pair { row-gap: 32px; }
+  .panel-head { font-style: italic; font-size: 18px; color: var(--ink-2); margin: 0 0 10px; }
 
   /* ---------- panel ---------- */
   .panel { background: var(--panel); padding: 56px 0 60px; }
@@ -152,8 +153,6 @@
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 20px; }
-    figure.fig .fig-wide { display: none; }
-    figure.fig .fig-tall { display: block; }
     ol.refs > li { padding-left: 36px; }
   }
 
@@ -190,13 +189,13 @@
     <div>
       <p class="intro-lead">I build models that combine many sensors, for settings where any one of them can fail: medical wearables, interactive clinical tools, and drones.</p>
       <p class="intro-lead">My earlier work was on video datasets and detection. The question I am turning to now:</p>
-      <p class="intro-lead red">When separate learners, each with a different sensor, observe the same scene, do they arrive at the same model of the world?</p>
+      <p class="intro-lead red">When many learners with different sensors observe the same world, do they build one model of it, and can they find their way to parts none of them senses?</p>
     </div>
 
     <div>
       <h2>Areas of work</h2>
-      <p class="lead-in"><span class="sc">Multi-sensor agents.</span> One small learner per sensor on the same device, exchanging learned messages, so a sensor can be added, lost, or swapped without retraining the rest.</p>
-      <p class="lead-in"><span class="sc">Shared latent spaces.</span> Whether representations learned from different sensors align, and the low-dimensional subspace they may share.</p>
+      <p class="lead-in"><span class="sc">Multi-sensor agents.</span> Many small learners spread across a device's sensors, exchanging learned messages, so sensors can be added, lost, or swapped without retraining the rest.</p>
+      <p class="lead-in"><span class="sc">World-model scope.</span> What a shared latent space can hold given what the sensors reach, where agents agree within it, and how they navigate it.</p>
       <p class="lead-in"><span class="sc">Medical sensing.</span> Real-time wearables that keep reading heart rate through motion and cold, and interactive clinical tools that fuse video with eye-tracking.</p>
       <p class="lead-in"><span class="sc">Defense and security.</span> Drone reconnaissance that keeps tracking a target when smoke or darkness blinds the camera, or the target blends into the thermal background.</p>
     </div>
@@ -219,102 +218,85 @@
     <p class="kicker">Research</p>
 
     <figure class="fig">
-      <p class="fig-title">Each sensor gets its own learner. Do they come to see the same scene?</p>
+      <p class="fig-title">A world model reaches only as far as its agents can sense, or can tell one another.</p>
 
-      <!-- wide diagram (desktop) -->
-      <svg class="fig-wide" viewBox="0 0 1000 262" role="img" aria-labelledby="figw-t figw-d">
-        <title id="figw-t">Multi-sensor agents</title>
-        <desc id="figw-d">A camera feeds agent A and a thermal imager feeds agent B. The agents exchange learned messages, and both feed a highlighted box asking whether they arrive at one model of the scene.</desc>
-        <style>
-          .bx { fill: #FEFEF5; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
-          .bx-red { fill: #FEFEF5; stroke: #9B1C1C; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
-          .ar { stroke: #8a8982; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-          .ah { fill: #8a8982; }
-          .lbl { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 17px; letter-spacing: 0.06em; fill: #1f1e1c; }
-          .lbl-red { fill: #9B1C1C; }
-          .note { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 15px; fill: #5f5e58; }
-        </style>
-        <!-- sensors -->
-        <rect class="bx" x="1" y="10" width="200" height="56"/>
-        <text class="lbl" x="101" y="44" text-anchor="middle">CAMERA</text>
-        <rect class="bx" x="1" y="150" width="200" height="56"/>
-        <text class="lbl" x="101" y="184" text-anchor="middle">THERMAL IMAGER</text>
-        <!-- agents -->
-        <rect class="bx" x="320" y="10" width="200" height="56"/>
-        <text class="lbl" x="420" y="44" text-anchor="middle">AGENT A</text>
-        <rect class="bx" x="320" y="150" width="200" height="56"/>
-        <text class="lbl" x="420" y="184" text-anchor="middle">AGENT B</text>
-        <!-- sensor to agent -->
-        <line class="ar" x1="201" y1="38" x2="312" y2="38"/>
-        <path class="ah" d="M312,34.5 L319,38 L312,41.5 Z"/>
-        <line class="ar" x1="201" y1="178" x2="312" y2="178"/>
-        <path class="ah" d="M312,174.5 L319,178 L312,181.5 Z"/>
-        <!-- messages between agents -->
-        <line class="ar" x1="400" y1="66" x2="400" y2="142"/>
-        <path class="ah" d="M396.5,142 L400,149 L403.5,142 Z"/>
-        <line class="ar" x1="440" y1="150" x2="440" y2="74"/>
-        <path class="ah" d="M436.5,74 L440,67 L443.5,74 Z"/>
-        <text class="note" x="456" y="113">learned messages</text>
-        <!-- agents to the question -->
-        <line class="ar" x1="520" y1="38" x2="640" y2="38"/>
-        <line class="ar" x1="520" y1="178" x2="640" y2="178"/>
-        <line class="ar" x1="640" y1="38" x2="640" y2="178"/>
-        <line class="ar" x1="640" y1="108" x2="692" y2="108"/>
-        <path class="ah" d="M692,104.5 L699,108 L692,111.5 Z"/>
-        <rect class="bx-red" x="700" y="80" width="298" height="56"/>
-        <text class="lbl lbl-red" x="849" y="114" text-anchor="middle">ONE MODEL OF THE SCENE?</text>
-        <!-- spaces -->
-        <text class="note" x="101" y="248" text-anchor="middle">sensor space</text>
-        <text class="note" x="420" y="248" text-anchor="middle">representation and message space</text>
-        <text class="note" x="849" y="248" text-anchor="middle">shared space</text>
-      </svg>
+      <div class="cols-2 fig-pair">
+        <div>
+          <p class="panel-head">Rich sensors. Do agents agree where their scopes overlap?</p>
+          <svg viewBox="0 0 420 340" role="img" aria-labelledby="fa-t fa-d">
+            <title id="fa-t">Rich sensors</title>
+            <desc id="fa-d">Inside a frame labeled world model, three large overlapping boxes mark the parts of the world reachable by a camera, a LiDAR, and a thermal imager. The region all three share is highlighted and asks whether the agents agree there.</desc>
+            <style>
+              .w { fill: none; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+              .sc0 { fill: none; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+              .rd { fill: none; stroke: #9B1C1C; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+              .lb { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 14px; letter-spacing: 0.06em; fill: #1f1e1c; }
+              .lbr { fill: #9B1C1C; }
+              .nt { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 14px; fill: #5f5e58; }
+            </style>
+            <text class="nt" x="1" y="18">world model</text>
+            <rect class="w" x="1" y="28" width="418" height="282"/>
+            <rect class="sc0" x="30" y="50" width="220" height="160"/>
+            <rect class="sc0" x="160" y="100" width="230" height="190"/>
+            <rect class="sc0" x="60" y="140" width="210" height="120"/>
+            <rect class="rd" x="160" y="140" width="90" height="70"/>
+            <text class="lb lbr" x="205" y="171" text-anchor="middle">AGREE</text>
+            <text class="lb lbr" x="205" y="191" text-anchor="middle">HERE?</text>
+            <text class="lb" x="40" y="70">CAMERA</text>
+            <text class="lb" x="380" y="280" text-anchor="end">LIDAR</text>
+            <text class="lb" x="70" y="250">THERMAL</text>
+            <text class="nt" x="1" y="332">n sensors, m agents; three shown</text>
+          </svg>
+        </div>
+        <div>
+          <p class="panel-head">Narrow sensors. Can messages reach what none can sense?</p>
+          <svg viewBox="0 0 420 340" role="img" aria-labelledby="fb-t fb-d">
+            <title id="fb-t">Narrow sensors</title>
+            <desc id="fb-d">Inside the same frame, four small boxes at the corners mark narrow sensors: an 8 by 8 thermal array, a single range beam, WiFi, and radar. Arrows for learned messages link them in a ring around an empty center, labeled as reached only through messages.</desc>
+            <style>
+              .w { fill: none; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+              .sv { fill: #FEFEF5; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+              .ar { stroke: #8a8982; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+              .ah { fill: #8a8982; }
+              .lb { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 14px; letter-spacing: 0.06em; fill: #1f1e1c; }
+              .nt { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 14px; fill: #5f5e58; }
+            </style>
+            <text class="nt" x="1" y="18">world model</text>
+            <rect class="w" x="1" y="28" width="418" height="282"/>
+            <!-- narrow scopes -->
+            <rect class="sv" x="24" y="48" width="130" height="40"/>
+            <text class="lb" x="89" y="73" text-anchor="middle">8×8 THERMAL</text>
+            <rect class="sv" x="266" y="48" width="130" height="40"/>
+            <text class="lb" x="331" y="73" text-anchor="middle">RANGE BEAM</text>
+            <rect class="sv" x="24" y="250" width="130" height="40"/>
+            <text class="lb" x="89" y="275" text-anchor="middle">WIFI</text>
+            <rect class="sv" x="266" y="250" width="130" height="40"/>
+            <text class="lb" x="331" y="275" text-anchor="middle">RADAR</text>
+            <!-- messages: top and bottom -->
+            <line class="ar" x1="162" y1="68" x2="258" y2="68"/>
+            <path class="ah" d="M162,64.5 L155,68 L162,71.5 Z"/><path class="ah" d="M258,64.5 L265,68 L258,71.5 Z"/>
+            <line class="ar" x1="162" y1="270" x2="258" y2="270"/>
+            <path class="ah" d="M162,266.5 L155,270 L162,273.5 Z"/><path class="ah" d="M258,266.5 L265,270 L258,273.5 Z"/>
+            <!-- messages: left and right -->
+            <line class="ar" x1="89" y1="96" x2="89" y2="242"/>
+            <path class="ah" d="M85.5,96 L89,89 L92.5,96 Z"/><path class="ah" d="M85.5,242 L89,249 L92.5,242 Z"/>
+            <line class="ar" x1="331" y1="96" x2="331" y2="242"/>
+            <path class="ah" d="M327.5,96 L331,89 L334.5,96 Z"/><path class="ah" d="M327.5,242 L331,249 L334.5,242 Z"/>
+            <text class="nt" x="210" y="164" text-anchor="middle">reached only</text>
+            <text class="nt" x="210" y="184" text-anchor="middle">through messages</text>
+            <text class="nt" x="1" y="332">m agents exchange learned messages; four shown</text>
+          </svg>
+        </div>
+      </div>
 
-      <!-- tall diagram (phone) -->
-      <svg class="fig-tall" viewBox="0 0 320 302" role="img" aria-labelledby="figt-t">
-        <title id="figt-t">Multi-sensor agents: a camera feeds agent A, a thermal imager feeds agent B, the agents exchange learned messages, and the question is whether they arrive at one model of the scene.</title>
-        <style>
-          .bx { fill: #FEFEF5; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
-          .bx-red { fill: #FEFEF5; stroke: #9B1C1C; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
-          .ar { stroke: #8a8982; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-          .ah { fill: #8a8982; }
-          .lbl { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 14px; letter-spacing: 0.06em; fill: #1f1e1c; }
-          .lbl-red { fill: #9B1C1C; }
-          .note { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 13.5px; fill: #5f5e58; }
-        </style>
-        <rect class="bx" x="1" y="1" width="130" height="50"/>
-        <text class="lbl" x="66" y="31" text-anchor="middle">CAMERA</text>
-        <rect class="bx" x="189" y="1" width="130" height="50"/>
-        <text class="lbl" x="254" y="31" text-anchor="middle">THERMAL</text>
-        <line class="ar" x1="66" y1="51" x2="66" y2="93"/>
-        <path class="ah" d="M62.5,93 L66,100 L69.5,93 Z"/>
-        <line class="ar" x1="254" y1="51" x2="254" y2="93"/>
-        <path class="ah" d="M250.5,93 L254,100 L257.5,93 Z"/>
-        <rect class="bx" x="1" y="101" width="130" height="50"/>
-        <text class="lbl" x="66" y="131" text-anchor="middle">AGENT A</text>
-        <rect class="bx" x="189" y="101" width="130" height="50"/>
-        <text class="lbl" x="254" y="131" text-anchor="middle">AGENT B</text>
-        <line class="ar" x1="131" y1="117" x2="181" y2="117"/>
-        <path class="ah" d="M181,113.5 L188,117 L181,120.5 Z"/>
-        <line class="ar" x1="189" y1="135" x2="139" y2="135"/>
-        <path class="ah" d="M139,131.5 L132,135 L139,138.5 Z"/>
-        <text class="note" x="160" y="176" text-anchor="middle">learned messages</text>
-        <line class="ar" x1="66" y1="151" x2="66" y2="200"/>
-        <line class="ar" x1="254" y1="151" x2="254" y2="200"/>
-        <line class="ar" x1="66" y1="200" x2="254" y2="200"/>
-        <line class="ar" x1="160" y1="200" x2="160" y2="238"/>
-        <path class="ah" d="M156.5,238 L160,245 L163.5,238 Z"/>
-        <rect class="bx-red" x="1" y="246" width="318" height="54"/>
-        <text class="lbl lbl-red" x="160" y="278" text-anchor="middle">ONE MODEL OF THE SCENE?</text>
-      </svg>
-
-      <figcaption>Concept for my Ph.D. research. Each sensor on one device feeds its own learner, or agent; agents are software, not separate machines, and no language is used. The example pairing is a drone's camera and thermal imager. The same setup applies to a wearable's pulse, motion, and temperature sensors.</figcaption>
+      <figcaption>Concept for my Ph.D. research. Any number of sensors (n) feed any number of small software agents (m) on one device; agents are learners, not separate machines, and no language is used. Each box is the part of the world one sensor can reach. The questions are how much of the world a shared model can cover, and how agents find their way to the parts they cannot sense. Applications include drones pairing cameras with thermal imagers, wearables combining pulse, motion, and temperature, and camera-free patient monitoring with radar and WiFi.</figcaption>
     </figure>
 
     <div class="cols">
       <div>
         <h3 class="col-head">Multi-sensor agents</h3>
         <p class="meta">Ph.D. research · <span class="status">In development</span></p>
-        <p class="desc">Separate learners for each sensor that learn to communicate, tested on whether they converge on one model of the world. Aimed at drone reconnaissance, real-time medical wearables, and camera-free patient monitoring.</p>
+        <p class="desc">Teams of small learners across many sensors, tested on whether they converge on one world model, how far it reaches, and how they navigate it through messages. Aimed at drone reconnaissance, real-time medical wearables, and camera-free patient monitoring.</p>
       </div>
       <div>
         <h3 class="col-head">SocialVR</h3>
