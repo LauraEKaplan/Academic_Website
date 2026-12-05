@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Laura E. Kaplan | Curriculum Vitae</title>
 <meta name="description" content="Curriculum vitae of Laura E. Kaplan, Ph.D. student in Electrical and Computer Engineering at Tufts University.">
 <link rel="canonical" href="https://lauraekaplan.com/cv.html">
@@ -31,8 +33,8 @@
 <header class="mast"><div class="wrap">
   <p class="kicker">Curriculum vitae</p>
   <h1>Laura E. Kaplan</h1>
-  <p class="standfirst" style="font-size:20px"><a href="mailto:Laura.Kaplan@tufts.edu">Laura.Kaplan@tufts.edu</a></p>
-  <p class="kicker" style="margin-top:18px"><button class="print" type="button" onclick="window.print()">Print or save as PDF</button></p>
+  <p class="standfirst fs-20"><a href="mailto:Laura.Kaplan@tufts.edu">Laura.Kaplan@tufts.edu</a></p>
+  <p class="kicker mt-18"><button class="print" type="button" id="print-cv">Print or save as PDF</button></p>
 </div></header>
 
 <main class="wrap cv">
@@ -289,5 +291,6 @@
   </div>
 </footer>
 
+<script src="print.js"></script>
 </body>
 </html>

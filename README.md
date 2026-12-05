@@ -16,6 +16,7 @@ one accent color, and hairline figures.
 | `index.html` | Overview page: research direction, figure, publications, talks, teaching, background |
 | `cv.html` | Full CV, following the wording and section order of the CV document (no phone number or address) |
 | `site.css` | Shared styles for both pages |
+| `print.js` | Print button on the Full CV page |
 | `robots.txt`, `sitemap.xml` | Tell search engines to index both pages |
 | `CNAME` | Tells GitHub Pages to serve the site at `lauraekaplan.com` |
 | `.nojekyll` | Serves the files as-is, without a Jekyll build step |
@@ -54,3 +55,5 @@ that saves a clean PDF from the browser.
 - No gradients, shadows, rounded cards, icon grids, sticky headers, or animation beyond color changes.
 - Figures are inline SVG with one stroke weight per figure. A diagram that is too small on phones
   gets a separate tall version rather than shrinking below 11px labels.
+- Each page sets a content security policy. Keep all styles in `site.css` and all scripts in `.js` files:
+  inline `style=` attributes, `<style>` blocks, and `onclick` handlers are blocked.

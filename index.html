@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Laura E. Kaplan | Computer Vision Ph.D. Student, Tufts University</title>
 <meta name="description" content="Laura E. Kaplan, Ph.D. student in Electrical and Computer Engineering at Tufts University. Computer vision and multimodal, multi-sensor AI.">
 <meta property="og:title" content="Laura E. Kaplan | Tufts University">
@@ -106,7 +108,7 @@
       <p>Graduate Research Assistant in the <span class="sc">VSSL</span> Laboratory of Prof. Karen Panetta, Tufts University.</p>
       <p>Stern Endowed Graduate Research Fellow, <span class="when">2026</span>.</p>
       <p>Reviewer, <span class="sc">SPAR-3D</span> Workshop at <span class="sc">CVPR</span> <span class="when">2026</span>.</p>
-      <p style="margin-top:1.2em"><a href="mailto:Laura.Kaplan@tufts.edu">Laura.Kaplan@tufts.edu</a></p>
+      <p class="mt-contact"><a href="mailto:Laura.Kaplan@tufts.edu">Laura.Kaplan@tufts.edu</a></p>
       <!-- To offer a downloadable CV, add a phone-free PDF named cv.pdf to this folder and uncomment:
       <p><a href="cv.pdf">Curriculum vitae (PDF)</a></p> -->
     </div>
@@ -127,14 +129,6 @@
           <svg viewBox="0 0 420 340" role="img" aria-labelledby="fa-t fa-d">
             <title id="fa-t">Rich sensors</title>
             <desc id="fa-d">Inside a frame labeled world model, three large overlapping boxes mark the parts of the world reachable by a camera, a LiDAR, and a thermal imager. The region all three share is highlighted and asks whether the agents agree there.</desc>
-            <style>
-              .w { fill: none; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
-              .sc0 { fill: none; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
-              .rd { fill: none; stroke: #9B1C1C; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
-              .lb { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 14px; letter-spacing: 0.06em; fill: #1f1e1c; }
-              .lbr { fill: #9B1C1C; }
-              .nt { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 14px; fill: #5f5e58; }
-            </style>
             <text class="nt" x="1" y="18">world model</text>
             <rect class="w" x="1" y="28" width="418" height="282"/>
             <rect class="sc0" x="30" y="50" width="220" height="160"/>
@@ -154,14 +148,6 @@
           <svg viewBox="0 0 420 340" role="img" aria-labelledby="fb-t fb-d">
             <title id="fb-t">Narrow sensors</title>
             <desc id="fb-d">Inside the same frame, four small boxes at the corners mark narrow sensors: an 8 by 8 thermal array, a single range beam, WiFi, and radar. Arrows for learned messages link them in a ring around an empty center, labeled as reached only through messages.</desc>
-            <style>
-              .w { fill: none; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
-              .sv { fill: #FEFEF5; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
-              .ar { stroke: #8a8982; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-              .ah { fill: #8a8982; }
-              .lb { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 14px; letter-spacing: 0.06em; fill: #1f1e1c; }
-              .nt { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 14px; fill: #5f5e58; }
-            </style>
             <text class="nt" x="1" y="18">world model</text>
             <rect class="w" x="1" y="28" width="418" height="282"/>
             <!-- narrow scopes -->
@@ -244,8 +230,8 @@
       </li>
     </ol>
 
-    <h2 style="margin-top:44px">Peer-reviewed presentations</h2>
-    <ol class="refs" style="counter-reset: ref 4">
+    <h2 class="mt-44">Peer-reviewed presentations</h2>
+    <ol class="refs refs-from-5">
       <li>
         <span class="authors"><span class="me">L. E. Kaplan</span>, K. Panetta, and M. Dolce.</span>
         “Integrating AI/VR to teach person-centered communication in dental education.”
@@ -283,7 +269,7 @@
       <p class="kicker">&nbsp;</p>
       <h2>Refereeing</h2>
       <p>Reviewer, 1st <span class="sc">SPAR-3D</span> Workshop, IEEE/CVF Conference on Computer Vision and Pattern Recognition (<span class="sc">CVPR</span>), <span class="when">2026</span>. Three manuscripts.</p>
-      <h2 style="margin-top:32px">Societies</h2>
+      <h2 class="mt-32">Societies</h2>
       <p><span class="sc">IEEE.</span> Women in Engineering; Computational Intelligence, Signal Processing, and Computer Societies.</p>
       <p><span class="sc">ACM.</span> Association for Computing Machinery.</p>
     </div>
@@ -336,7 +322,7 @@
 
 <!-- ============ BACKGROUND PANEL ============ -->
 <section class="panel" id="background">
-  <div class="wrap cols" style="margin-bottom:48px">
+  <div class="wrap cols mb-48">
     <div class="span-2">
       <p class="kicker">Background</p>
       <p>Before studying computer science, I worked for five years as a photographer, digital photo editor, and restoration artist. I restored damaged and destroyed photographs, colorized images from around 1930, and edited images for print and online advertising. That work with images is how I came to computer vision.</p>

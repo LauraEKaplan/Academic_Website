@@ -114,6 +114,16 @@ ol.refs > li::before {
 figure.fig { margin: 8px 0 48px; }
 .fig-title { font-style: italic; font-size: 21px; margin: 0 0 18px; }
 figure.fig svg { display: block; width: 100%; height: auto; }
+
+/* figure strokes and labels (moved out of the SVGs so the content security policy can block inline styles) */
+figure.fig svg .w, figure.fig svg .sc0 { fill: none; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+figure.fig svg .sv { fill: #FEFEF5; stroke: #bdbbb2; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+figure.fig svg .rd { fill: none; stroke: #9B1C1C; stroke-width: 0.67; vector-effect: non-scaling-stroke; }
+figure.fig svg .ar { stroke: #8a8982; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+figure.fig svg .ah { fill: #8a8982; }
+figure.fig svg .lb { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 14px; letter-spacing: 0.06em; fill: #1f1e1c; }
+figure.fig svg .lbr { fill: #9B1C1C; }
+figure.fig svg .nt { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 14px; fill: #5f5e58; }
 figcaption { font-size: 13px; color: var(--caption); line-height: 1.45; margin-top: 14px; max-width: 70ch; font-variant-numeric: lining-nums; }
 .fig-pair { row-gap: 32px; }
 .panel-head { font-style: italic; font-size: 18px; color: var(--ink-2); margin: 0 0 10px; }
@@ -185,3 +195,12 @@ button.print:hover, button.print:focus-visible { color: var(--link-hover); text-
   button.print, footer.foot { display: none; }
   header.mast { padding: 0 0 12pt; }
 }
+
+/* ---------- spacing helpers (replace inline style attributes) ---------- */
+.mt-contact { margin-top: 1.2em; }
+.mt-18 { margin-top: 18px; }
+h2.mt-32 { margin-top: 32px; }
+h2.mt-44 { margin-top: 44px; }
+.mb-48 { margin-bottom: 48px; }
+.standfirst.fs-20 { font-size: 20px; }
+ol.refs.refs-from-5 { counter-reset: ref 4; }
