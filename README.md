@@ -18,6 +18,7 @@ one accent color, and hairline figures.
 | `contact.html` | Contact page: university and personal email, office, mailing address |
 | `site.css` | Shared styles for both pages |
 | `print.js` | Print button on the Full CV page |
+| `contact.js` | Writes the personal email into the contact page so it is not in the HTML that bots read |
 | `robots.txt`, `sitemap.xml` | Tell search engines to index both pages |
 | `CNAME` | Tells GitHub Pages to serve the site at `lauraekaplan.com` |
 | `.nojekyll` | Serves the files as-is, without a Jekyll build step |
