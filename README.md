@@ -15,6 +15,7 @@ one accent color, and hairline figures.
 |---|---|
 | `index.html` | Overview page: research direction, figure, publications, talks, teaching, background |
 | `cv.html` | Full CV, following the wording and section order of the CV document (no phone number or address) |
+| `contact.html` | Contact page: university and personal email, office, mailing address |
 | `site.css` | Shared styles for both pages |
 | `print.js` | Print button on the Full CV page |
 | `robots.txt`, `sitemap.xml` | Tell search engines to index both pages |
@@ -47,7 +48,8 @@ that saves a clean PDF from the browser.
 
 ## Established rules
 
-- Contact is the Tufts address only. No phone number or personal email anywhere in the repo.
+- Contact details: the Tufts and personal email, the office, and the department mailing address,
+  all on `contact.html`. No phone number or home address anywhere in the repo.
 - Colors, type, and layout follow the house style exactly:
   ground `#FEFEF5`, panel `#ECEBE5`, text `#1f1e1c`, secondary `#5f5e58`, hairlines `#bdbbb2`,
   accent red `#9B1C1C`, links `#3D5A80`. EB Garamond for text, Cabin for labels only.

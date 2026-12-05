@@ -204,3 +204,6 @@ h2.mt-44 { margin-top: 44px; }
 .mb-48 { margin-bottom: 48px; }
 .standfirst.fs-20 { font-size: 20px; }
 ol.refs.refs-from-5 { counter-reset: ref 4; }
+
+/* ---------- contact page ---------- */
+address { font-style: normal; }
